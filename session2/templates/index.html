@@ -1,0 +1,19 @@
+<form action="/sign" method="post">
+  <input name="name" placeholder="Your name" required>
+  <textarea name="message" required
+            placeholder="Write something nice…"></textarea>
+  <button type="submit">Sign the guestbook</button>
+</form>
+
+{% if error %}
+  <p>{{ error }}</p>
+{% endif %}
+
+{% if messages %}
+  <h2>Guestbook</h2>
+  <ul>
+    {% for entry in messages %}
+      <li><strong>{{ entry.name }}</strong>: {{ entry.message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
